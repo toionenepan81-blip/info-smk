@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Lomba, Beasiswa & PKL SMK - Cirebon & Kuningan</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: #f1f5f9; color: #1e293b; }
+        
+        /* Header */
+        header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: white; padding: 35px 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 22px; line-height: 1.3; }
+        header p { margin: 8px 0 18px; font-size: 13px; color: #cbd5e1; }
+        
+        /* Kolom Pencarian */
+        .search-box { max-width: 500px; margin: 0 auto; }
+        .search-box input { width: 100%; padding: 12px 16px; border-radius: 25px; border: none; font-size: 14px; outline: none; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+
+        /* Tombol Filter */
+        .filter-section { max-width: 800px; margin: 15px auto 5px; padding: 0 15px; text-align: center; }
+        .filter-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .filter-btn { background: white; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .filter-btn.active, .filter-btn:hover { background: #1d4ed8; color: white; border-color: #1d4ed8; }
+        .loc-btn.active, .loc-btn:hover { background: #0f172a; color: white; border-color: #0f172a; }
+
+        /* Daftar Kartu Info */
+        .container { max-width: 800px; margin: 10px auto 40px; padding: 0 15px; display: grid; gap: 15px; }
+        .card { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-left: 5px solid #1d4ed8; }
+        .card[data-kategori="lomba"] { border-left-color: #f59e0b; }
+        .card[data-kategori="beasiswa"] { border-left-color: #10b981; }
+        .card[data-kategori="pkl"] { border-left-color: #3b82f6; }
+
+        .badge-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+        .badge { padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        .badge-lomba { background: #fef3c7; color: #b45309; }
+        .badge-beasiswa { background: #d1fae5; color: #047857; }
+        .badge-pkl { background: #dbeafe; color: #1d4ed8; }
+        .badge-lokasi { background: #e2e8f0; color: #334155; }
+
+        .card h3 { margin: 5px 0 8px; font-size: 17px; }
+        .card p { margin: 0 0 12px; font-size: 14px; color: #475569; line-height: 1.5; }
+        .meta { font-size: 12px; color: #64748b; margin-bottom: 12px; }
+        .btn-detail { display: inline-block; background: #0f172a; color: white; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; }
+        
+        /* Kotak Kirim Info */
+        .submit-box { max-width: 800px; margin: 0 auto 30px; padding: 0 15px; text-align: center; }
+        .submit-card { background: #e0f2fe; padding: 20px; border-radius: 10px; border: 1px dashed #0284c7; }
+        .btn-wa { display: inline-block; background: #16a34a; color: white; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: bold; margin-top: 10px; }
+
+        footer { text-align: center; padding: 20px; font-size: 13px; color: #64748b; background: #e2e8f0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Info Lomba, Beasiswa & Lowongan PKL SMK</h1>
+        <p>Wilayah Cirebon, Kuningan & Sekitarnya (Ciayumajakuning)</p>
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="tampilkanKartu()" placeholder="Cari jurusan atau info (misal: TOI, TKJ, Mundu, Kuningan)...">
+        </div>
+    </header>
+
+    <!-- Menu Filter Kategori & Lokasi -->
+    <div class="filter-section">
+        <!-- Filter Kategori -->
+        <div class="filter-group">
+            <button class="filter-btn active" onclick="setKategori('semua', this)">Semua Info</button>
+            <button class="filter-btn" onclick="setKategori('pkl', this)">Lowongan PKL</button>
+            <button class="filter-btn" onclick="setKategori('lomba', this)">Info Lomba</button>
+            <button class="filter-btn" onclick="setKategori('beasiswa', this)">Beasiswa</button>
+        </div>
+        <!-- Filter Wilayah -->
+        <div class="filter-group">
+            <button class="filter-btn loc-btn active" onclick="setLokasi('semua', this)">📍 Semua Area</button>
+            <button class="filter-btn loc-btn" onclick="setLokasi('cirebon', this)">Kota/Kab. Cirebon</button>
+            <button class="filter-btn loc-btn" onclick="setLokasi('kuningan', this)">Kab. Kuningan</button>
+        </div>
+    </div>
+
+    <!-- Daftar Informasi -->
+    <div class="container" id="daftar-info">
+
+        <!-- Info 1: PKL Cirebon -->
+        <div class="card" data-kategori="pkl" data-lokasi="cirebon">
+            <div class="badge-row">
+                <span class="badge badge-pkl">Lowongan PKL</span>
+                <span class="badge badge-lokasi">📍 Cirebon</span>
+            </div>
+            <h3>PKL Teknisi Maintenance & Kelistrikan Industri</h3>
+            <p>Kesempatan magang bagi siswa SMK jurusan TOI, TITL, dan Teknik Mesin di pabrik kawasan industri Cirebon Timur (Pangenan / Mundu).</p>
+            <div class="meta">📅 Pendaftaran: Periode Semester Genap | 🏭 Area Kab. Cirebon</div>
+            <a href="#" class="btn-detail">Lihat Syarat & Alamat</a>
+        </div>
+
+        <!-- Info 2: Lomba Wilayah III Cirebon -->
+        <div class="card" data-kategori="lomba" data-lokasi="cirebon">
+            <div class="badge-row">
+                <span class="badge badge-lomba">Info Lomba</span>
+                <span class="badge badge-lokasi">📍 Wilayah III Cirebon</span>
+            </div>
+            <h3>Turnamen & Kompetisi Pelajar SMK Se-Wilayah III Cirebon</h3>
+            <p>Kompetisi bakat, inovasi teknologi, dan olahraga antar pelajar SMA/SMK/MA se-Kota/Kabupaten Cirebon, Kuningan, Indramayu, dan Majalengka.</p>
+            <div class="meta">📅 Batas Daftar: Januari 2027 | 🏆 Tingkat Ciayumajakuning</div>
+            <a href="#" class="btn-detail">Info Pendaftaran</a>
+        </div>
+
+        <!-- Info 3: PKL Kuningan -->
+        <div class="card" data-kategori="pkl" data-lokasi="kuningan">
+            <div class="badge-row">
+                <span class="badge badge-pkl">Lowongan PKL</span>
+                <span class="badge badge-lokasi">📍 Kuningan</span>
+            </div>
+            <h3>Magang Teknisi Jaringan, IT Support & Administrasi</h3>
+            <p>Dibuka kuota PKL untuk siswa SMK jurusan TKJ, RPL, dan Perkantoran di instansi pemerintahan dan perusahaan swasta area Kuningan Kota & Cilimus.</p>
+            <div class="meta">📅 Durasi Magang: 3–6 Bulan | 🏢 Area Kab. Kuningan</div>
+            <a href="#" class="btn-detail">Cara Mengajukan Surat</a>
+        </div>
+
+        <!-- Info 4: Beasiswa Vokasi -->
+        <div class="card" data-kategori="beasiswa" data-lokasi="cirebon kuningan">
+            <div class="badge-row">
+                <span class="badge badge-beasiswa">Beasiswa</span>
+                <span class="badge badge-lokasi">📍 Cirebon & Kuningan</span>
+            </div>
+            <h3>Beasiswa Kuliah Vokasi & Politeknik Teknik Industri</h3>
+            <p>Program beasiswa penuh & ikatan dinas untuk lulusan SMK jurusan teknik asal Cirebon dan Kuningan yang memiliki nilai praktik baik atau sertifikat LKS.</p>
+            <div class="meta">📅 Gelombang 1: Awal Tahun 2027 | 🎓 Khusus Lulusan SMK</div>
+            <a href="#" class="btn-detail">Cek Syarat Beasiswa</a>
+        </div>
+
+    </div>
+
+    <!-- Ajakan Kirim Info -->
+    <div class="submit-box">
+        <div class="submit-card">
+            <strong>Punya info tempat PKL atau lomba di Cirebon & Kuningan?</strong>
+            <p style="margin: 5px 0; font-size: 13px; color: #334155;">Bagikan infonya agar bisa dimuat di website ini dan membantu teman-teman SMK lainnya.</p>
+            <!-- Ganti nomor 6281234567890 dengan nomor WA Anda -->
+            <a href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20mau%20kirim%20info%20Lomba/PKL/Beasiswa%20area%20Cirebon-Kuningan:" class="btn-wa">+ Kirim Info via WhatsApp</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Portal Info SMK Cirebon & Kuningan
+    </footer>
+
+    <!-- Script Filter Kategori, Lokasi & Pencarian -->
+    <script>
+        let kategoriAktif = 'semua';
+        let lokasiAktif = 'semua';
+
+        function setKategori(kategori, tombol) {
+            kategoriAktif = kategori;
+            document.querySelectorAll('.filter-group:first-child .filter-btn').forEach(btn => btn.classList.remove('active'));
+            tombol.classList.add('active');
+            tampilkanKartu();
+        }
+
+        function setLokasi(lokasi, tombol) {
+            lokasiAktif = lokasi;
+            document.querySelectorAll('.loc-btn').forEach(btn => btn.classList.remove('active'));
+            tombol.classList.add('active');
+            tampilkanKartu();
+        }
+
+        function tampilkanKartu() {
+            const kataKunci = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                const cocokKategori = (kategoriAktif === 'semua' || card.getAttribute('data-kategori') === kategoriAktif);
+                const dataLokasi = card.getAttribute('data-lokasi');
+                const cocokLokasi = (lokasiAktif === 'semua' || dataLokasi.includes(lokasiAktif));
+                const isiTeks = card.innerText.toLowerCase();
+                const cocokPencarian = isiTeks.includes(kataKunci);
+
+                if (cocokKategori && cocokLokasi && cocokPencarian) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
